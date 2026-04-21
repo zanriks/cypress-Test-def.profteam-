@@ -1,0 +1,23 @@
+{
+    "student": {
+    "login": "testerStudent",
+    "password": "Password1"
+  },
+    "admin": {
+    "login": "testerAdmin",
+    "password": "Password1"
+  },
+  "employer": {
+    "login": "testerEmployer",
+    "password": "Password1"
+  },
+    "Institution": {
+    "login": "testerInstitution",
+    "password": "Password1"
+  },
+  "internship": {
+    "title": "QA Automation Engineer",
+    "description": "Тестовое описание стажировки",
+    "invalidTitle": ""
+  }
+}

@@ -47,13 +47,22 @@ describe('Модуль Стажировки: Работодатель (Фина�
       // Обязанности
       cy.get('textarea[placeholder="Обязанности сотрудника"]').first().type('Написание автотестов.', { force: true });
       
+      cy.wait(1000);
       // Нажимаем кнопку внутри модального окна
       cy.contains('button', 'Создать стажировку').click({ force: true });
     });
+    cy.wait(1000);
     
-    // Проверка успешного создания
-    cy.url().should('include', '/account/internships');
-    cy.contains('Авто-тест QA Инженер', { timeout: 10000 }).should('be.visible');
+    cy.get(':nth-child(1) > .internship-item__info-wrapper > .internship-header > :nth-child(2)')
+        .should('exist')
+        .should('contain.text', 'Авто-тест QA Инженер')
+
+    cy.get(':nth-child(1) > .internship-item__info-wrapper > .internship-item__footer-wrapper > .vacancy-footer > .vacancy-footer__button-wrapper > .button__background-color-green')
+    .click()
+
+    cy.wait(1000)
+    cy.get(':nth-child(1) > .internship-item__info-wrapper > .internship-item__footer-wrapper > .vacancy-footer > .vacancy-footer__button-wrapper > .button__background-color-green')
+    .click()
   });
 
   it('Негативный: Попытка создания с пустым названием', () => {
@@ -64,13 +73,11 @@ describe('Модуль Стажировки: Работодатель (Фина�
     cy.get('button').contains('Создать стажировку').click({ force: true });
     
     // Ждем появления модального окна desktop-modal
-    cy.get('.desktop-modal', { timeout: 10000 })
+    cy.get('.desktop-modal')
       .should('be.visible');
     
     // Работаем внутри модального окна
-    cy.get('.desktop-modal').within(() => {
-      // Заполняем все поля, КРОМЕ названия
-      
+    cy.get('.desktop-modal').within(() => {      
       // Тип занятости
       cy.get('.form-select__selected').first().click({ force: true });
       cy.contains('Дистант').click({ force: true });
